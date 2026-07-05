@@ -1,0 +1,9 @@
+my-dbt-env/
+logs/
+dbt_modules/
+dbt_packages/
+target/
+__pycache__/
+*.pyc
+*.ipynb_checkpoints/
+.dbt/
