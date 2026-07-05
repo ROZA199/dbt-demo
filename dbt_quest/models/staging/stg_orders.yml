@@ -2,19 +2,27 @@ version: 2
 
 models:
     - name: stg_orders
+      description: "Order data with basic cleaning and transformation applied, one row per order."
       columns:
         - name: order_id
+          description: "The unique key for each order."
           tests:
             - not_null
             - unique
         - name: customer_id
+          description: "Foreign key to the customer who placed the order."
           tests:
             - not_null
             - relationships:
                 to: ref('stg_customers')
                 field: customer_id
         - name: order_date
+          description: "The date the order was placed."
         - name: store_id
+          description: "The ID of the store where the order was placed."
         - name: subtotal
+          description: "The order total before tax."
         - name: tax_paid
+          description: "The amount of tax paid on the order."
         - name: order_total
+          description: "The total amount of the order, including tax."
